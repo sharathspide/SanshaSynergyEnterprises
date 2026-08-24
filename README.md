@@ -3,3 +3,4 @@ Contains
 * Home Page
 * Contact Me
 * About Us
+* Assets
