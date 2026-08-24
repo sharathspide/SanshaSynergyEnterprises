@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (contactForm) {
     const status = contactForm.querySelector('.form-status');
 
-    contactForm.addEventListener('submit', (event) => {
+    contactForm.addEventListener('submit', async (event) => {
       event.preventDefault();
 
       const formData = new FormData(contactForm);
@@ -34,15 +34,31 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      const subject = encodeURIComponent(`New inquiry from ${name}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
-      );
+      const submitButton = contactForm.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      status.textContent = 'Sending your message...';
+      status.style.color = '#5b6472';
 
-      window.location.href = `mailto:hello@sanshasynergy.com?subject=${subject}&body=${body}`;
-      status.textContent = 'Your email client has been opened. Thank you for contacting us!';
-      status.style.color = '#0d7b5f';
-      contactForm.reset();
+      try {
+        const response = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { Accept: 'application/json' }
+        });
+
+        if (!response.ok) {
+          throw new Error('Message submission failed');
+        }
+
+        status.textContent = 'Your message has been sent. Thank you for contacting us!';
+        status.style.color = '#0d7b5f';
+        contactForm.reset();
+      } catch (error) {
+        status.textContent = 'We could not send your message. Please email us directly.';
+        status.style.color = '#b42318';
+      } finally {
+        submitButton.disabled = false;
+      }
     });
   }
 });

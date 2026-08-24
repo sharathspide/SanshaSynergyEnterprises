@@ -14,7 +14,8 @@
     <header class="site-header">
       <div class="container navbar">
         <a href="index.html" class="brand" aria-label="Sansha Synergy Enterprises home">
-          <span class="logo">S</span>
+          <!-- <span class="logo">S</span> -->
+          <span class="logo"><img src="./assets/images/SSE_Logo_NoCircle.svg" alt="Sansha Synergy Logo"></span> 
           <span class="brand-name">Sansha Synergy Enterprises</span>
         </a>
 
@@ -22,7 +23,7 @@
           <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About Us</a></li>
-            <li><a class="active" href="contact.html">Contact</a></li>
+            <li><a class="active" href="#contact">Contact</a></li>
           </ul>
         </nav>
 
@@ -46,21 +47,24 @@
         <div class="container contact-wrapper">
           <div class="form-panel">
             <h3>Send us a message</h3>
-            <form id="contactForm">
+            <form id="contactForm" action="https://formsubmit.co/ajax/rasharath619@gmail.com" method="POST">
+              <input type="hidden" name="_subject" value="New inquiry from Sansha Synergy Enterprises online" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_captcha" value="false" />
               <div class="form-grid">
                 <div class="field">
                   <label for="name">Name</label>
-                  <input id="name" name="name" type="text" placeholder="Your name" />
+                  <input id="name" name="name" type="text" placeholder="Your name" required />
                 </div>
 
                 <div class="field">
                   <label for="email">Email</label>
-                  <input id="email" name="email" type="email" placeholder="Your email" />
+                  <input id="email" name="email" type="email" placeholder="Your email" required />
                 </div>
 
                 <div class="field full">
                   <label for="message">Message</label>
-                  <textarea id="message" name="message" placeholder="How can we help?"></textarea>
+                  <textarea id="message" name="message" placeholder="How can we help?" required></textarea>
                 </div>
               </div>
 
